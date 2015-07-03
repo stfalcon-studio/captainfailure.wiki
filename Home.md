@@ -1,2 +1,1 @@
-
-dscdscdsc
+* [Installation](https://github.com/stfalcon-studio/captainfailure/wiki/Installation)
