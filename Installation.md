@@ -87,6 +87,7 @@ After run consumer, wich processing reports from satellites. Supervisor config (
 directory=/home/captainfailure/captainfailure
 command=/home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:reports_processing
 environment=RAILS_ENV="production"
+user=captainfailure
 autostart=true
 autorestart=true
 ```
@@ -110,6 +111,7 @@ Then run first satellite (on the same server):
 directory=/home/captainfailure/captainfailure/bin
 command=/home/captainfailure/.rvm/wrappers/ruby-2.2.2/ruby satellite_checker.rb
 environment=RAILS_ENV="production"
+user=captainfailure
 autostart=true
 autorestart=true
 ```
@@ -126,3 +128,27 @@ RAILS_ENV=production
 Check yours paths, it can be different.
 
 Now you can add notifications, create servers and checks.
+
+## Add satellites on remote servers
+
+```
+useradd cf-satellite
+mkdir /home/cf-satellite
+chown cf-satellite:cf-satellite /home/cf-satellite/
+aptitude install ruby rubygems supervisor
+gem install bunny
+```
+
+And copy script bin/satellite_checker.rb to /home/cf-satellite/ for examle (don't forget to change name of satellite to another)
+
+add supervisor config:
+```
+[program:cf_satellite]
+directory=/home/cf-satellite
+command=/home/cf-satellite/satellite_checker.rb
+user=cf-satellite
+autostart=true
+autorestart=true
+```
+
+and restart supervisor.
