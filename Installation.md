@@ -79,6 +79,7 @@ bundle exec rake assets:precompile
 RAILS_ENV=production unicorn_rails -c config/unicorn.rb -D
 ```
 
+Now go to http://yourdomain.com/settings/rabbitmq and add parameters for access to RabbitMQ.
 After run consumer, wich processing reports from satellites. Supervisor config (apt-get install supervisor and place it in /etc/supervisor/conf.d/cf_report_processing.conf):
 
 ```
@@ -112,3 +113,5 @@ environment=RAILS_ENV="production"
 autostart=true
 autorestart=true
 ```
+
+And add satellite on http://yourdomain.com/satellites
