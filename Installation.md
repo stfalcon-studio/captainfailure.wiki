@@ -44,9 +44,6 @@ unzip -d . captainfailure.zip
 ```
 
 ```
-# set up default env:
-export RAILS_ENV=production
-echo 'export RAILS_ENV=production' >> ~/.bashrc
 # install libs:
 bundle install --without development test
 ```
@@ -79,5 +76,39 @@ rake captainfailure:default_settings
 rake captainfailure:add_user
 bundle exec rake assets:precompile
 # start the server(you can use supervisor for start it after reboots):
-unicorn_rails -c config/unicorn.rb -D
+RAILS_ENV=production unicorn_rails -c config/unicorn.rb -D
+```
+
+After run consumer, wich processing reports from satellites. Supervisor config (apt-get install supervisor and place it in /etc/supervisor/conf.d/cf_report_processing.conf):
+
+```
+[program:cf_rp]
+directory=/home/captainfailure/captainfailure
+command=/home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:reports_processing
+environment=RAILS_ENV="production"
+autostart=true
+autorestart=true
+```
+
+```
+/etc/init.d/supervisor start
+#supervisorctl status
+cf_rp                            RUNNING    pid 31743, uptime 0:04:08
+```
+
+Edit RabbitMQ configuration in satellite script:
+```
+opts = {host: '127.0.0.1', username: 'captainfailure', password: 'qwerty'}
+satellite_name = 'my.example.com'
+```
+
+
+Then run first satellite (on the same server):
+```
+[program:cf_satellite]
+directory=/home/captainfailure/captainfailure/bin
+command=/home/captainfailure/.rvm/wrappers/ruby-2.2.2/ruby satellite_checker.rb
+environment=RAILS_ENV="production"
+autostart=true
+autorestart=true
 ```
