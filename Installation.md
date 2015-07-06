@@ -115,3 +115,14 @@ autorestart=true
 ```
 
 And add satellite on http://yourdomain.com/satellites
+
+Also you need to add some cron-tasks:
+```
+RAILS_ENV=production
+*       *       *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:run_checks
+*       *       *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:process_old_checks
+15      01      *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:reports_clean
+```
+Check yours paths, it can be different.
+
+Now you can add notifications, create servers and checks.
