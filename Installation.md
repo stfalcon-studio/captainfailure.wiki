@@ -152,3 +152,4 @@ autorestart=true
 ```
 
 and restart supervisor.
+After it add new satellite in web and add it to servers.
