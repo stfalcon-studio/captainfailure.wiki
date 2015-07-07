@@ -136,7 +136,7 @@ useradd cf-satellite
 mkdir /home/cf-satellite
 chown cf-satellite:cf-satellite /home/cf-satellite/
 aptitude install ruby rubygems supervisor
-gem install bunny
+gem install bunny httpclient
 ```
 
 And copy script bin/satellite_checker.rb to /home/cf-satellite/ for examle (don't forget to change name of satellite to another)
