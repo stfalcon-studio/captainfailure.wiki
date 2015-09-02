@@ -124,6 +124,7 @@ RAILS_ENV=production
 *       *       *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:run_checks
 *       *       *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:process_old_checks
 15      01      *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:reports_clean
+15      00      *       *       *       cd /home/captainfailure/captainfailure && /home/captainfailure/.rvm/wrappers/ruby-2.2.2/rake captainfailure:availability_stats
 ```
 Check yours paths, it can be different.
 
