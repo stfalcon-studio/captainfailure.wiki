@@ -38,7 +38,7 @@ Or you can run rvm install with --autolibs=0 and resolve dependencies manually.
 #install bundler
 gem install bundler
 # download and unpack archive
-wget https://github.com/stfalcon-studio/captainfailure/archive/v0.5.0.zip -O captainfailure.zip
+wget https://github.com/stfalcon-studio/captainfailure/archive/v0.5.1.zip -O captainfailure.zip
 unzip -d . captainfailure.zip 
 
 ```
